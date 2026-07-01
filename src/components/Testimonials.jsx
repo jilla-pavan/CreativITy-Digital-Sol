@@ -32,12 +32,58 @@ const row2Loop = [...row2, ...row2];
 function TestimonialCard({ quote, name, role, initials }) {
   return (
     <div
-      className="w-[420px] p-10 flex flex-col flex-shrink-0 border-r border-white/10"
+      className="
+        w-[300px]
+        sm:w-[360px]
+        lg:w-[420px]
+
+        p-6
+        sm:p-8
+        lg:p-10
+
+        flex
+        flex-col
+        flex-shrink-0
+
+        border-r
+        border-white/10
+      "
       style={{ background: "#141414" }}
     >
-      <blockquote className="font-serif text-[1.0625rem] font-light italic text-cream leading-[1.7] mb-8 relative pt-6">
+      <blockquote
+        className="
+          relative
+          pt-5
+          sm:pt-6
+
+          font-serif
+          italic
+          font-light
+
+          text-[0.95rem]
+          sm:text-[1rem]
+          lg:text-[1.0625rem]
+
+          text-cream
+          leading-[1.7]
+
+          mb-8
+        "
+      >
         <span
-          className="absolute top-0 left-0 font-serif text-5xl text-gold leading-none not-italic"
+          className="
+            absolute
+            top-0
+            left-0
+
+            font-serif
+            text-4xl
+            sm:text-5xl
+
+            text-gold
+            leading-none
+            not-italic
+          "
           aria-hidden="true"
         >
           &ldquo;
@@ -48,18 +94,35 @@ function TestimonialCard({ quote, name, role, initials }) {
 
       <div className="flex items-center gap-3.5 mt-auto">
         <div
-          className="w-9 h-9 rounded-full border border-white/12 flex items-center justify-center text-[0.75rem] font-medium text-muted tracking-[0.04em]"
+          className="
+            w-8 h-8
+            sm:w-9 sm:h-9
+
+            rounded-full
+            border border-white/12
+
+            flex items-center justify-center
+
+            text-[0.7rem]
+            sm:text-[0.75rem]
+
+            font-medium
+            text-muted
+            tracking-[0.04em]
+          "
           style={{ background: "#1c1c1c" }}
         >
           {initials}
         </div>
 
         <div>
-          <div className="text-[0.875rem] font-medium text-cream mb-0.5">
+          <div className="text-[0.82rem] sm:text-[0.875rem] font-medium text-cream mb-0.5">
             {name}
           </div>
 
-          <div className="text-[0.75rem] text-muted">{role}</div>
+          <div className="text-[0.7rem] sm:text-[0.75rem] text-muted">
+            {role}
+          </div>
         </div>
       </div>
     </div>
@@ -70,29 +133,45 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-28 border-t overflow-hidden"
+      className="py-20 sm:py-24 lg:py-28 border-t overflow-hidden"
       style={{
         background: "#141414",
         borderColor: "rgba(255,255,255,0.07)",
       }}
     >
-      <div className="px-6 md:px-12">
+      <div className="px-5 sm:px-8 md:px-12 lg:px-16">
         <SectionLabel>Client voices</SectionLabel>
 
-        <h2 className="font-serif text-[clamp(2rem,3vw,2.75rem)] font-light leading-[1.1] max-w-md mb-16">
+        <h2
+          className="
+            font-serif
+            font-light
+            leading-[1.1]
+
+            text-[2rem]
+            sm:text-[2.4rem]
+            lg:text-[2.75rem]
+
+            max-w-full
+            sm:max-w-lg
+            md:max-w-xl
+
+            mb-12
+            lg:mb-16
+          "
+        >
           Results measured in revenue,
-          <br />
+          <br className="hidden sm:block" />
+          <span className="sm:hidden"> </span>
           not just reviews.
         </h2>
       </div>
 
-      {/* Row 1 - Left to Right */}
-      <div className="overflow-hidden mb-6">
+      {/* Row 1 */}
+      <div className="overflow-hidden mb-4 sm:mb-6">
         <motion.div
           className="flex w-max"
-          animate={{
-            x: ["-50%", "0%"],
-          }}
+          animate={{ x: ["-50%", "0%"] }}
           transition={{
             duration: 25,
             repeat: Infinity,
@@ -105,13 +184,11 @@ export default function Testimonials() {
         </motion.div>
       </div>
 
-      {/* Row 2 - Right to Left */}
+      {/* Row 2 */}
       <div className="overflow-hidden">
         <motion.div
           className="flex w-max"
-          animate={{
-            x: ["0%", "-50%"],
-          }}
+          animate={{ x: ["0%", "-50%"] }}
           transition={{
             duration: 25,
             repeat: Infinity,
