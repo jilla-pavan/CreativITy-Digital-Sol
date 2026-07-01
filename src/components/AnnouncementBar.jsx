@@ -15,12 +15,13 @@ export default function LeftTicker() {
   return (
     <div
       className="
-        fixed left-0 top-0 z-50
-        h-screen w-12
-        bg-black/80 backdrop-blur-xl
-        border-r border-white/10
-        overflow-hidden
-      "
+    hidden md:block
+    fixed left-0 top-0 z-50
+    h-screen w-12
+    bg-black/80 backdrop-blur-xl
+    border-r border-white/10
+    overflow-hidden
+  "
     >
       <motion.div
         className="flex flex-col items-center"
