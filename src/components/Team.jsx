@@ -30,25 +30,92 @@ const team = [
 
 function TeamCard({ image, name, role, description }) {
   return (
-    <div className="group flex flex-col" style={{ background: "#141414" }}>
+    <div
+      className="
+        group
+        flex
+        flex-col
+        h-full
+      "
+      style={{ background: "#141414" }}
+    >
+      {/* IMAGE */}
       <div className="overflow-hidden aspect-[4/5]">
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+          className="
+            w-full
+            h-full
+            object-cover
+
+            grayscale
+            transition-all
+            duration-700
+
+            group-hover:grayscale-0
+            group-hover:scale-[1.03]
+          "
         />
       </div>
 
-      <div className="p-10 flex flex-col flex-1">
-        <div className="text-[0.6875rem] tracking-[0.14em] uppercase text-gold mb-3">
+      {/* CONTENT */}
+      <div
+        className="
+          p-6
+          sm:p-8
+          lg:p-10
+
+          flex
+          flex-col
+          flex-1
+        "
+      >
+        <div
+          className="
+            text-[10px]
+            sm:text-[11px]
+
+            tracking-[0.14em]
+            uppercase
+
+            text-gold
+
+            mb-3
+          "
+        >
           {role}
         </div>
 
-        <h3 className="font-serif text-[1.75rem] font-light text-cream leading-tight mb-5">
+        <h3
+          className="
+            font-serif
+            font-light
+            text-cream
+            leading-tight
+
+            text-[1.5rem]
+            sm:text-[1.65rem]
+            lg:text-[1.75rem]
+
+            mb-4
+            lg:mb-5
+          "
+        >
           {name}
         </h3>
 
-        <p className="text-[0.875rem] leading-[1.8] text-muted">
+        <p
+          className="
+            text-[0.85rem]
+            sm:text-[0.875rem]
+
+            leading-[1.8]
+            text-muted
+
+            flex-1
+          "
+        >
           {description}
         </p>
       </div>
@@ -60,23 +127,58 @@ export default function Team() {
   return (
     <section
       id="team"
-      className="py-28 border-t"
+      className="
+        py-20
+        sm:py-24
+        lg:py-28
+
+        border-t
+      "
       style={{
         background: "#141414",
         borderColor: "rgba(255,255,255,0.07)",
       }}
     >
-      <div className="px-6 md:px-12">
+      <div
+        className="
+          px-4
+          sm:px-6
+          md:px-8
+          lg:px-12
+        "
+      >
         <SectionLabel>Meet the team</SectionLabel>
 
-        <h2 className="font-serif text-[clamp(2rem,3vw,2.75rem)] font-light leading-[1.1] max-w-md mb-16">
+        <h2
+          className="
+            font-serif
+            font-light
+            leading-[1.1]
+
+            text-[2rem]
+            sm:text-[2.4rem]
+            md:text-[2.8rem]
+            lg:text-[2.75rem]
+
+            max-w-full
+            sm:max-w-md
+
+            mb-12
+            lg:mb-16
+          "
+        >
           The people behind
           <br />
           every experience.
         </h2>
 
         <div
-          className="grid grid-cols-1 md:grid-cols-3"
+          className="
+            grid
+            grid-cols-1
+            md:grid-cols-2
+            xl:grid-cols-3
+          "
           style={{
             gap: "1px",
             background: "rgba(255,255,255,0.07)",
@@ -87,11 +189,15 @@ export default function Team() {
               key={member.name}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
               transition={{
                 duration: 0.6,
                 delay: index * 0.1,
               }}
+              className="h-full"
             >
               <TeamCard {...member} />
             </motion.div>

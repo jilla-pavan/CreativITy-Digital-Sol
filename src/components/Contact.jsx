@@ -24,7 +24,10 @@ export default function Contact() {
   });
 
   const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -52,68 +55,184 @@ ${form.message}
   return (
     <section
       id="contact"
-      className="bg-black py-28 px-6 md:px-12 border-t"
-      style={{ borderColor: "rgba(255,255,255,0.07)" }}
+      className="
+        bg-black
+
+        py-20
+        sm:py-24
+        lg:py-28
+
+        px-4
+        sm:px-6
+        md:px-8
+        lg:px-12
+
+        border-t
+      "
+      style={{
+        borderColor: "rgba(255,255,255,0.07)",
+      }}
     >
       <SectionLabel>Get in touch</SectionLabel>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+      <div
+        className="
+          grid
+          grid-cols-1
+          xl:grid-cols-2
+
+          gap-14
+          lg:gap-20
+          xl:gap-24
+
+          items-start
+        "
+      >
+        {/* LEFT */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <h2 className="font-serif text-[clamp(2.25rem,3.5vw,3.5rem)] font-light leading-[1.1] mb-6">
+          <h2
+            className="
+              font-serif
+              font-light
+              leading-[1.1]
+
+              text-[2rem]
+              sm:text-[2.5rem]
+              lg:text-[3rem]
+              xl:text-[3.5rem]
+
+              mb-5
+              sm:mb-6
+            "
+          >
             Let's build something that earns its place.
           </h2>
 
-          <p className="text-[0.9375rem] text-muted font-light leading-[1.8] mb-10">
+          <p
+            className="
+              text-[0.9rem]
+              sm:text-[0.9375rem]
+
+              text-muted
+              font-light
+
+              leading-[1.8]
+
+              mb-8
+              sm:mb-10
+
+              max-w-xl
+            "
+          >
             We take on a limited number of projects each quarter to give every
             client full attention. If you're ready to invest in a digital
             product that performs — we'd love to hear from you.
           </p>
 
           <div
-            className="flex flex-col gap-4 border-t pt-8"
-            style={{ borderColor: "rgba(255,255,255,0.07)" }}
+            className="
+              flex
+              flex-col
+              gap-4
+
+              border-t
+
+              pt-6
+              sm:pt-8
+            "
+            style={{
+              borderColor: "rgba(255,255,255,0.07)",
+            }}
           >
             {details.map(({ label, value }) => (
               <div
                 key={label}
-                className="flex justify-between items-start border-b pb-4"
-                style={{ borderColor: "rgba(255,255,255,0.07)" }}
+                className="
+                  flex
+                  flex-col
+                  sm:flex-row
+
+                  sm:justify-between
+                  sm:items-start
+
+                  gap-2
+
+                  border-b
+                  pb-4
+                "
+                style={{
+                  borderColor: "rgba(255,255,255,0.07)",
+                }}
               >
-                <span className="text-[0.75rem] tracking-[0.12em] uppercase text-muted">
+                <span
+                  className="
+                    text-[11px]
+                    sm:text-[12px]
+
+                    tracking-[0.12em]
+                    uppercase
+
+                    text-muted
+                  "
+                >
                   {label}
                 </span>
 
                 {Array.isArray(value) ? (
-                  <div className="flex flex-col items-end gap-1">
+                  <div className="flex flex-col sm:items-end gap-1">
                     {value.map((item) => (
                       <a
                         key={item.text}
                         href={item.href}
-                        className="text-[0.875rem] text-cream no-underline hover:text-gold transition-colors duration-200"
+                        className="
+                          text-[0.85rem]
+                          sm:text-[0.875rem]
+
+                          text-cream
+                          no-underline
+
+                          hover:text-gold
+
+                          transition-colors
+                          duration-200
+                        "
                       >
                         {item.text}
                       </a>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-[0.875rem] text-cream">{value}</span>
+                  <span
+                    className="
+                      text-[0.85rem]
+                      sm:text-[0.875rem]
+
+                      text-cream
+                    "
+                  >
+                    {value}
+                  </span>
                 )}
               </div>
             ))}
           </div>
         </motion.div>
 
+        {/* FORM */}
         <motion.form
           onSubmit={handleSubmit}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          transition={{
+            duration: 0.7,
+            delay: 0.15,
+          }}
           className="flex flex-col"
         >
           <div className="float-label-field">
@@ -158,13 +277,50 @@ ${form.message}
               value={form.message}
               onChange={handleChange}
               required
+              className="min-h-[140px] sm:min-h-[180px]"
             />
             <label>Tell us about your project</label>
           </div>
 
           <button
             type="submit"
-            className="mt-8 self-start text-[0.8125rem] font-medium tracking-[0.08em] uppercase bg-cream text-black px-10 py-4 border-none cursor-pointer hover:bg-gold-light transition-colors duration-200"
+            className="
+              mt-6
+              sm:mt-8
+
+              w-full
+              sm:w-auto
+
+              sm:self-start
+
+              px-8
+              sm:px-10
+
+              py-4
+
+              text-[11px]
+              sm:text-[13px]
+
+              font-medium
+              tracking-[0.08em]
+              uppercase
+
+              bg-cream
+              text-black
+
+              border-none
+              cursor-pointer
+
+              transition-all
+              duration-300
+
+              hover:bg-gold-light
+              hover:-translate-y-[2px]
+            "
+            style={{
+              clipPath:
+                "polygon(14px 0%,100% 0%,100% calc(100% - 14px),calc(100% - 14px) 100%,0% 100%,0% 14px)",
+            }}
           >
             Start a conversation →
           </button>

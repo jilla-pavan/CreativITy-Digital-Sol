@@ -33,11 +33,15 @@ const projects = [
 
 function Wireframe({ accent, type }) {
   return (
-    <div className="absolute inset-0 p-4 flex flex-col gap-2 opacity-60 pointer-events-none">
+    <div className="absolute inset-0 p-3 sm:p-4 flex flex-col gap-2 opacity-60 pointer-events-none">
       <div className="h-2 rounded-sm w-2/5" style={{ background: accent }} />
+
       <div
         className="h-2 rounded-sm w-3/5"
-        style={{ background: accent, opacity: 0.6 }}
+        style={{
+          background: accent,
+          opacity: 0.6,
+        }}
       />
 
       {type === "grid" ? (
@@ -68,12 +72,52 @@ function Wireframe({ accent, type }) {
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="bg-black py-28 px-6 md:px-12">
-      <div className="flex items-end justify-between mb-14">
+    <section
+      id="portfolio"
+      className="
+        bg-black
+
+        py-20
+        sm:py-24
+        lg:py-28
+
+        px-4
+        sm:px-6
+        md:px-8
+        lg:px-12
+      "
+    >
+      {/* HEADER */}
+      <div
+        className="
+          flex
+          flex-col
+          md:flex-row
+
+          md:items-end
+          md:justify-between
+
+          gap-8
+
+          mb-10
+          sm:mb-14
+        "
+      >
         <div>
           <SectionLabel>Selected work</SectionLabel>
 
-          <h2 className="font-serif text-[clamp(2.25rem,3.5vw,3.25rem)] font-light leading-[1.1]">
+          <h2
+            className="
+              font-serif
+              font-light
+              leading-[1.1]
+
+              text-[2rem]
+              sm:text-[2.4rem]
+              md:text-[2.8rem]
+              lg:text-[3.25rem]
+            "
+          >
             Work that speaks
             <br />
             before we do.
@@ -82,14 +126,42 @@ export default function Portfolio() {
 
         <a
           href="#"
-          className="hidden md:block text-[0.8125rem] tracking-[0.08em] uppercase text-muted no-underline border-b border-white/12 pb-0.5 hover:text-cream hover:border-white/40 transition-all duration-200"
+          className="
+            hidden
+            md:block
+
+            text-[0.8rem]
+            sm:text-[0.8125rem]
+
+            tracking-[0.08em]
+            uppercase
+
+            text-muted
+            no-underline
+
+            border-b
+            border-white/12
+
+            pb-0.5
+
+            hover:text-cream
+            hover:border-white/40
+
+            transition-all
+            duration-200
+          "
         >
           View all projects
         </a>
       </div>
 
+      {/* PROJECT GRID */}
       <div
-        className="grid grid-cols-1 md:grid-cols-2"
+        className="
+          grid
+          grid-cols-1
+          lg:grid-cols-2
+        "
         style={{
           gap: "1px",
           background: "rgba(255,255,255,0.07)",
@@ -98,33 +170,114 @@ export default function Portfolio() {
         {projects.map(({ tag, title, bg, accent, wireType }) => (
           <div
             key={title}
-            className="relative overflow-hidden"
+            className="
+              relative
+              overflow-hidden
+              group
+            "
             style={{
-              aspectRatio: "16/9",
+              aspectRatio: window.innerWidth < 640 ? "4/3" : "16/9",
               background: "#090909",
             }}
           >
-            <div className="absolute inset-0" style={{ background: bg }}>
+            {/* BACKGROUND */}
+            <div
+              className="
+                absolute
+                inset-0
+
+                transition-transform
+                duration-700
+
+                group-hover:scale-[1.03]
+              "
+              style={{ background: bg }}
+            >
               <Wireframe accent={accent} type={wireType} />
             </div>
 
+            {/* CONTENT */}
             <div
-              className="absolute inset-0 flex flex-col justify-end p-6"
+              className="
+                absolute
+                inset-0
+
+                flex
+                flex-col
+                justify-end
+
+                p-5
+                sm:p-6
+                lg:p-8
+              "
               style={{
                 background:
                   "linear-gradient(180deg,transparent 30%,rgba(9,9,9,0.88) 100%)",
               }}
             >
-              <div className="text-[0.6875rem] tracking-[0.14em] uppercase text-gold mb-1.5">
+              <div
+                className="
+                  text-[10px]
+                  sm:text-[11px]
+
+                  tracking-[0.14em]
+                  uppercase
+
+                  text-gold
+
+                  mb-2
+                "
+              >
                 {tag}
               </div>
 
-              <div className="font-serif text-[1.1875rem] font-normal text-cream leading-tight">
+              <div
+                className="
+                  font-serif
+                  font-normal
+                  text-cream
+                  leading-tight
+
+                  text-[1.05rem]
+                  sm:text-[1.15rem]
+                  lg:text-[1.25rem]
+                "
+              >
                 {title}
               </div>
             </div>
           </div>
         ))}
+      </div>
+
+      {/* MOBILE CTA */}
+      <div className="mt-8 md:hidden">
+        <a
+          href="#"
+          className="
+            inline-block
+
+            text-[0.75rem]
+            uppercase
+            tracking-[0.12em]
+
+            text-muted
+
+            border-b
+            border-white/12
+
+            pb-1
+
+            no-underline
+
+            hover:text-cream
+            hover:border-white/40
+
+            transition-all
+          "
+        >
+          View all projects
+        </a>
       </div>
     </section>
   );
