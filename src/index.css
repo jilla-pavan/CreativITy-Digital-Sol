@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --spacing: 0.25rem;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --color-black: #090909;
+  --color-graphite: #141414;
+  --color-graphite2: #1c1c1c;
+  --color-cream: #f5f4f0;
+  --color-muted: #888580;
+  --color-gold: #b8952a;
+  --color-gold-light: #d4ae52;
+  --color-border-subtle: rgba(255,255,255,0.07);
+  --color-border-mid: rgba(255,255,255,0.12);
+  --color-glass: rgba(255,255,255,0.04);
+}
+
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #090909;
+  color: #f5f4f0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Spotlight card radial */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(184,149,42,0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight-card:hover::before { opacity: 1; }
+
+/* MacBook lid animation */
+@keyframes lidOpen {
+  from { transform: perspective(900px) rotateX(-65deg); }
+  to   { transform: perspective(900px) rotateX(0deg); }
+}
+.mac-lid {
+  transform-origin: bottom center;
+  transform: perspective(900px) rotateX(-65deg);
+  animation: lidOpen 1.4s 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes screenOn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.screen-on {
+  opacity: 0;
+  animation: screenOn 0.5s 2.6s ease forwards;
+}
+.site-reveal {
+  opacity: 0;
+  animation: screenOn 0.8s 2.9s ease forwards;
+}
+@keyframes miniScroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-36px); }
+}
+.mini-scroll {
+  animation: miniScroll 4s 3.2s ease-in-out infinite alternate;
+}
+
+/* Glitch on headline */
+@keyframes glitch {
+  0%   { clip-path: inset(0 0 100% 0); transform: translate(2px, 0); }
+  25%  { clip-path: inset(0 0 0% 0);   transform: translate(-1px, 0); }
+  50%  { clip-path: inset(20% 0 40% 0);transform: translate(1px, 0); }
+  75%  { clip-path: inset(0 0 0% 0);   transform: translate(0, 0); }
+  100% { clip-path: inset(0 0 0% 0);   transform: translate(0, 0); }
+}
+.glitch { animation: glitch 0.15s 4s ease 1; }
+
+/* Scroll indicator */
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.25; }
+  50%       { opacity: 0.8; }
+}
+.scroll-pulse { animation: scrollPulse 2s 3.6s ease-in-out infinite; }
+
+/* Floating label inputs */
+.float-label-field { position: relative; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.float-label-field:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.float-label-field input,
+.float-label-field textarea {
+  width: 100%; background: none; border: none; outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem; color: #f5f4f0;
+  padding: 1.25rem 0.25rem;
+  caret-color: #b8952a;
+}
+.float-label-field textarea { resize: none; height: 120px; }
+.float-label-field label {
+  position: absolute; top: 1.25rem; left: 0.25rem;
+  font-size: 0.8125rem; color: #888580; letter-spacing: 0.04em;
+  pointer-events: none; transition: all 0.2s; transform-origin: left;
+}
+.float-label-field input:focus ~ label,
+.float-label-field input:not(:placeholder-shown) ~ label,
+.float-label-field textarea:focus ~ label,
+.float-label-field textarea:not(:placeholder-shown) ~ label {
+  transform: scale(0.8) translateY(-1.5rem);
+  color: #b8952a; letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
