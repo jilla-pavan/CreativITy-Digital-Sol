@@ -44,7 +44,7 @@ export default function Nav() {
         transition={{ duration: 0.8 }}
         className={`
           mx-auto
-          max-w-7xl
+          max-w-6xl
           h-[64px] sm:h-[72px] lg:h-[78px]
           px-4 sm:px-6 lg:px-12
 

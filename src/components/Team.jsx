@@ -147,30 +147,32 @@ export default function Team() {
           lg:px-12
         "
       >
-        <SectionLabel>Meet the team</SectionLabel>
+        <div className="px-5 sm:px-8 md:px-12 lg:px-16">
+          <SectionLabel>Meet the team</SectionLabel>
 
-        <h2
-          className="
-            font-serif
-            font-light
-            leading-[1.1]
-
-            text-[2rem]
-            sm:text-[2.4rem]
-            md:text-[2.8rem]
-            lg:text-[2.75rem]
-
-            max-w-full
-            sm:max-w-md
-
-            mb-12
-            lg:mb-16
-          "
-        >
-          The people behind
-          <br />
-          every experience.
-        </h2>
+          <h2
+            className="
+                  font-serif
+                  font-light
+                  leading-[1.1]
+      
+                  text-[2rem]
+                  sm:text-[2.4rem]
+                  lg:text-[2.75rem]
+      
+                  max-w-full
+                  sm:max-w-lg
+                  md:max-w-xl
+      
+                  mb-12
+                  lg:mb-16
+                "
+          >
+            The people behind every experience.
+            <br className="hidden sm:block" />
+            <span className="sm:hidden"> </span>
+          </h2>
+        </div>
 
         <div
           className="

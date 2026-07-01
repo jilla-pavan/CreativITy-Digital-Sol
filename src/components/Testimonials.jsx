@@ -133,7 +133,9 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-20 sm:py-24 lg:py-28 border-t overflow-hidden"
+      className="py-20 sm:py-24 lg:py-28 border-t overflow-hidden  sm:px-6
+        md:px-8
+        lg:px-12"
       style={{
         background: "#141414",
         borderColor: "rgba(255,255,255,0.07)",

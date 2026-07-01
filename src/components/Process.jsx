@@ -86,33 +86,32 @@ export default function Process() {
       "
       style={{ background: "#1c1c1c" }}
     >
-      <SectionLabel>How we work</SectionLabel>
+      <div className="px-5 sm:px-8 md:px-12 lg:px-16">
+        <SectionLabel>How we work</SectionLabel>
 
-      <motion.h2
-        ref={ref}
-        initial={{ opacity: 0, y: 20 }}
-        animate={visible ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.7 }}
-        className="
-          font-serif
-          font-light
-          leading-[1.1]
-
-          text-[2rem]
-          sm:text-[2.4rem]
-          md:text-[2.8rem]
-          lg:text-[3.25rem]
-
-          max-w-full
-          sm:max-w-lg
-
-          mb-12
-          lg:mb-16
-        "
-      >
-        Idea to launch in four precise steps.
-      </motion.h2>
-
+        <h2
+          className="
+                 font-serif
+                 font-light
+                 leading-[1.1]
+     
+                 text-[2rem]
+                 sm:text-[2.4rem]
+                 lg:text-[2.75rem]
+     
+                 max-w-full
+                 sm:max-w-lg
+                 md:max-w-xl
+     
+                 mb-12
+                 lg:mb-16
+               "
+        >
+          Idea to launch in four precise steps.
+          <br className="hidden sm:block" />
+          <span className="sm:hidden"> </span>
+        </h2>
+      </div>
       <div
         className="
           grid

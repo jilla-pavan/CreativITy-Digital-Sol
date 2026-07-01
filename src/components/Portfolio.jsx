@@ -103,27 +103,32 @@ export default function Portfolio() {
           sm:mb-14
         "
       >
-        <div>
+        <div className="px-5 sm:px-8 md:px-12 lg:px-16">
           <SectionLabel>Selected work</SectionLabel>
 
           <h2
             className="
-              font-serif
-              font-light
-              leading-[1.1]
-
-              text-[2rem]
-              sm:text-[2.4rem]
-              md:text-[2.8rem]
-              lg:text-[3.25rem]
-            "
+                    font-serif
+                    font-light
+                    leading-[1.1]
+        
+                    text-[2rem]
+                    sm:text-[2.4rem]
+                    lg:text-[2.75rem]
+        
+                    max-w-full
+                    sm:max-w-lg
+                    md:max-w-xl
+        
+                    mb-12
+                    lg:mb-16
+                  "
           >
-            Work that speaks
-            <br />
-            before we do.
+            Work that speaks before we do.
+            <br className="hidden sm:block" />
+            <span className="sm:hidden"> </span>
           </h2>
         </div>
-
         <a
           href="#"
           className="

@@ -149,60 +149,31 @@ export default function Services() {
         lg:px-12
       "
     >
-      <SectionLabel>Our expertise</SectionLabel>
+      <div className="px-5 sm:px-8 md:px-12 lg:px-16">
+        <SectionLabel>Our expertise</SectionLabel>
 
-      <div
-        className="
-          grid
-          md:grid-cols-2
-
-          gap-10
-          md:gap-16
-
-          mb-12
-          lg:mb-16
-
-          items-end
-        "
-      >
-        <motion.h2
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+        <h2
           className="
-            font-serif
-            font-light
-            leading-[1.1]
-
-            text-[2rem]
-            sm:text-[2.4rem]
-            md:text-[2.8rem]
-            lg:text-[3.25rem]
-
-            max-w-xl
-          "
+                font-serif
+                font-light
+                leading-[1.1]
+    
+                text-[2rem]
+                sm:text-[2.4rem]
+                lg:text-[2.75rem]
+    
+                max-w-full
+                sm:max-w-lg
+                md:max-w-xl
+    
+                mb-12
+                lg:mb-16
+              "
         >
           Every pixel earns its place.
-        </motion.h2>
-
-        <p
-          className="
-            text-[0.9rem]
-            sm:text-[0.9375rem]
-
-            text-muted
-            font-light
-
-            leading-[1.8]
-
-            max-w-md
-            pb-1
-          "
-        >
-          We work with founders, brands, and enterprises who understand that a
-          great website is a business asset — not an expense.
-        </p>
+          <br className="hidden sm:block" />
+          <span className="sm:hidden"> </span>
+        </h2>
       </div>
 
       {/* SERVICES GRID */}
