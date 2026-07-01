@@ -12,7 +12,7 @@ const team = [
   },
   {
     name: "Pavan J",
-    role: "Founder · Web & Mobile",
+    role: "Web & Mobile",
     description:
       "Designing and building premium web experiences and mobile applications with a focus on performance, usability, and business impact.",
     image:
