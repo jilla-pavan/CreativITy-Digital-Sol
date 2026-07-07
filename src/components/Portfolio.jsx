@@ -1,288 +1,200 @@
+import { useMemo, useState } from "react";
 import SectionLabel from "./SectionLabel";
+import CategoryFilter from "./CategoryFilter";
+import ProjectCard from "./ProjectCard";
+
+const categories = ["Web", "Apps", "AI"];
 
 const projects = [
+  // ==========================================
+  // WEB
+  // ==========================================
+
   {
-    tag: "SaaS Dashboard",
-    title: "Novu Analytics Platform",
-    bg: "linear-gradient(135deg,#0f0f14 0%,#141420 100%)",
-    accent: "rgba(90,80,160,0.2)",
-    wireType: "full",
+    id: 1,
+    category: "Web",
+    title: "3D Websites",
+    demo: "https://aether-3-d-website.vercel.app/",
   },
   {
-    tag: "E-Commerce",
-    title: "Verdant Skincare Store",
-    bg: "linear-gradient(135deg,#0f1410 0%,#141a14 100%)",
-    accent: "rgba(40,120,80,0.18)",
-    wireType: "grid",
+    id: 2,
+    category: "Web",
+    title: "Travel Websites",
+    demo: "https://zenyatra.vercel.app/",
   },
   {
-    tag: "Brand + Website",
-    title: "Aurum Legal Partners",
-    bg: "linear-gradient(135deg,#14100f 0%,#1a1410 100%)",
-    accent: "rgba(180,100,30,0.18)",
-    wireType: "full",
+    id: 3,
+    category: "Web",
+    title: "Photography Websites",
+    demo: "https://photo-studio-demo-pi.vercel.app/",
   },
   {
-    tag: "Corporate Rebrand",
-    title: "Axiom Infrastructure Group",
-    bg: "linear-gradient(135deg,#0f0f14 0%,#0d1014 100%)",
-    accent: "rgba(40,80,160,0.18)",
-    wireType: "grid",
+    id: 4,
+    category: "Web",
+    title: "Fitness & Gym Websites",
+    demo: "https://iron-heaven-2026.vercel.app/",
+  },
+  {
+    id: 5,
+    category: "Web",
+    title: "Digital Invitation Websites",
+    demo: "https://premium-digital-wedding-invitation.vercel.app/",
+  },
+  {
+    id: 6,
+    category: "Web",
+    title: "Education Websites",
+    demo: "https://www.careersureacademy.com/",
+  },
+
+  // ==========================================
+  // APPS
+  // ==========================================
+
+  {
+    id: 7,
+    category: "Apps",
+    title: "Zaap",
+    demo: "https://play.google.com/store/apps/details?id=com.zaap&pcampaignid=web_share",
+  },
+  {
+    id: 8,
+    category: "Apps",
+    title: "Atoma Pay",
+    demo: "https://play.google.com/store/apps/details?id=com.mtna.momo.customer&hl=en_IN",
+  },
+  {
+    id: 9,
+    category: "Apps",
+    title: "My.Win",
+    demo: "https://play.google.com/store/apps/details?id=com.Maybank.Maybank&pcampaignid=web_share",
+  },
+  {
+    id: 10,
+    category: "Apps",
+    title: "Touch UI",
+    demo: "https://play.google.com/store/apps/details?id=com.touch_contacts.app&pcampaignid=web_share",
+  },
+  {
+    id: 11,
+    category: "Apps",
+    title: "MedMate",
+    demo: "https://play.google.com/store/apps/details?id=com.mednmind.medmate_mobile&pcampaignid=web_share",
+  },
+  {
+    id: 12,
+    category: "Apps",
+    title: "Loqqat",
+    demo: "https://play.google.com/store/apps/details?id=com.loqqat.parent&pcampaignid=web_share",
+  },
+  {
+    id: 13,
+    category: "Apps",
+    title: "Teatalz",
+    demo: "https://www.teatalz.com/",
+  },
+
+  // ==========================================
+  // AI
+  // ==========================================
+  {
+    id: 14,
+    category: "AI",
+    title: "AI Chatbots",
+    status: "Currently Building",
+  },
+
+  {
+    id: 15,
+    category: "AI",
+    title: "WhatsApp Automation",
+    status: "Currently Building",
+  },
+
+  {
+    id: 16,
+    category: "AI",
+    title: "Business Automation",
+    status: "Currently Building",
+  },
+
+  {
+    id: 17,
+    category: "AI",
+    title: "AI Voice Agents",
+    status: "Currently Building",
+  },
+
+  {
+    id: 18,
+    category: "AI",
+    title: "Custom AI Solutions",
+    status: "Currently Building",
   },
 ];
 
-function Wireframe({ accent, type }) {
-  return (
-    <div className="absolute inset-0 p-3 sm:p-4 flex flex-col gap-2 opacity-60 pointer-events-none">
-      <div className="h-2 rounded-sm w-2/5" style={{ background: accent }} />
-
-      <div
-        className="h-2 rounded-sm w-3/5"
-        style={{
-          background: accent,
-          opacity: 0.6,
-        }}
-      />
-
-      {type === "grid" ? (
-        <div className="grid grid-cols-2 gap-2 flex-1 mt-2">
-          {[0.5, 0.4, 0.6, 0.35].map((op, i) => (
-            <div
-              key={i}
-              className="rounded-sm"
-              style={{
-                background: accent,
-                opacity: op,
-              }}
-            />
-          ))}
-        </div>
-      ) : (
-        <div
-          className="flex-1 rounded-sm mt-2"
-          style={{
-            background: accent,
-            opacity: 0.3,
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
 export default function Portfolio() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProjects = useMemo(() => {
+    if (activeCategory === "All") return projects;
+
+    return projects.filter((project) => project.category === activeCategory);
+  }, [activeCategory]);
+
   return (
     <section
       id="portfolio"
-      className="
-        bg-black
-
-        py-20
-        sm:py-24
-        lg:py-28
-
-        px-4
-        sm:px-6
-        md:px-8
-        lg:px-12
-      "
+      className="relative overflow-hidden bg-black py-24 lg:py-32"
     >
-      {/* HEADER */}
-      <div
-        className="
-          flex
-          flex-col
-          md:flex-row
+      {/* Ambient Glow */}
+      <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[#C7A15A]/5 blur-[180px]" />
 
-          md:items-end
-          md:justify-between
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+        {/* Header */}
 
-          gap-8
-
-          mb-10
-          sm:mb-14
-        "
-      >
         <div className="px-5 sm:px-8 md:px-12 lg:px-16">
-          <SectionLabel>Selected work</SectionLabel>
+          <SectionLabel>Selected Work</SectionLabel>
 
           <h2
             className="
-                    font-serif
-                    font-light
-                    leading-[1.1]
-        
-                    text-[2rem]
-                    sm:text-[2.4rem]
-                    lg:text-[2.75rem]
-        
-                    max-w-full
-                    sm:max-w-lg
-                    md:max-w-xl
-        
-                    mb-12
-                    lg:mb-16
-                  "
+                        font-serif
+                        font-light
+                        leading-[1.1]
+            
+                        text-[2rem]
+                        sm:text-[2.4rem]
+                        lg:text-[2.75rem]
+            
+                        max-w-full
+                        sm:max-w-lg
+                        md:max-w-xl
+            
+                        mb-12
+                        lg:mb-16
+                      "
           >
-            Work that speaks before we do.
+            Digital products that speak for themselves
             <br className="hidden sm:block" />
             <span className="sm:hidden"> </span>
           </h2>
         </div>
-        <a
-          href="#"
-          className="
-            hidden
-            md:block
 
-            text-[0.8rem]
-            sm:text-[0.8125rem]
+        {/* Category Filter */}
+        <div className="mt-20">
+          <CategoryFilter
+            categories={categories}
+            activeCategory={activeCategory}
+            setActiveCategory={setActiveCategory}
+          />
+        </div>
 
-            tracking-[0.08em]
-            uppercase
-
-            text-muted
-            no-underline
-
-            border-b
-            border-white/12
-
-            pb-0.5
-
-            hover:text-cream
-            hover:border-white/40
-
-            transition-all
-            duration-200
-          "
-        >
-          View all projects
-        </a>
-      </div>
-
-      {/* PROJECT GRID */}
-      <div
-        className="
-          grid
-          grid-cols-1
-          lg:grid-cols-2
-        "
-        style={{
-          gap: "1px",
-          background: "rgba(255,255,255,0.07)",
-        }}
-      >
-        {projects.map(({ tag, title, bg, accent, wireType }) => (
-          <div
-            key={title}
-            className="
-              relative
-              overflow-hidden
-              group
-            "
-            style={{
-              aspectRatio: window.innerWidth < 640 ? "4/3" : "16/9",
-              background: "#090909",
-            }}
-          >
-            {/* BACKGROUND */}
-            <div
-              className="
-                absolute
-                inset-0
-
-                transition-transform
-                duration-700
-
-                group-hover:scale-[1.03]
-              "
-              style={{ background: bg }}
-            >
-              <Wireframe accent={accent} type={wireType} />
-            </div>
-
-            {/* CONTENT */}
-            <div
-              className="
-                absolute
-                inset-0
-
-                flex
-                flex-col
-                justify-end
-
-                p-5
-                sm:p-6
-                lg:p-8
-              "
-              style={{
-                background:
-                  "linear-gradient(180deg,transparent 30%,rgba(9,9,9,0.88) 100%)",
-              }}
-            >
-              <div
-                className="
-                  text-[10px]
-                  sm:text-[11px]
-
-                  tracking-[0.14em]
-                  uppercase
-
-                  text-gold
-
-                  mb-2
-                "
-              >
-                {tag}
-              </div>
-
-              <div
-                className="
-                  font-serif
-                  font-normal
-                  text-cream
-                  leading-tight
-
-                  text-[1.05rem]
-                  sm:text-[1.15rem]
-                  lg:text-[1.25rem]
-                "
-              >
-                {title}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* MOBILE CTA */}
-      <div className="mt-8 md:hidden">
-        <a
-          href="#"
-          className="
-            inline-block
-
-            text-[0.75rem]
-            uppercase
-            tracking-[0.12em]
-
-            text-muted
-
-            border-b
-            border-white/12
-
-            pb-1
-
-            no-underline
-
-            hover:text-cream
-            hover:border-white/40
-
-            transition-all
-          "
-        >
-          View all projects
-        </a>
+        {/* Projects */}
+        <div className="mt-14 grid grid-cols-1 gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </div>
     </section>
   );

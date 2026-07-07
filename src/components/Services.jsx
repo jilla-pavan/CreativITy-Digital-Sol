@@ -6,33 +6,33 @@ import SectionLabel from "./SectionLabel";
 const services = [
   {
     num: "01",
-    title: "Web Design",
-    body: "Interfaces built around your customer's journey. Every layout decision is a business decision — from landing pages that convert to SaaS dashboards that retain.",
+    title: "Web Development",
+    body: "Custom business websites, web applications, and enterprise solutions built for speed, scalability, and long-term growth using modern technologies.",
   },
   {
     num: "02",
-    title: "Frontend Development",
-    body: "Clean, performant code that loads fast and scales further. React, Next.js, and modern stacks built to production standards — not just to look good in demos.",
+    title: "UI/UX Design",
+    body: "Modern user interface and user experience design focused on usability, accessibility, and conversion—crafting digital experiences that are elegant, intuitive, and built to perform.",
   },
   {
     num: "03",
-    title: "Brand Identity",
-    body: "A visual system that speaks authority before a word is read. Logo, typography, color — the foundation everything else is built on.",
+    title: "Mobile App Development",
+    body: "Custom Android and iOS applications built with native and cross-platform technologies, delivering seamless performance, intuitive experiences, and scalable business solutions.",
   },
   {
     num: "04",
-    title: "E-Commerce",
-    body: "Stores that reduce friction and increase order value. Custom Shopify builds, headless commerce, and checkout experiences optimized for conversion.",
+    title: "AI Automation",
+    body: "Intelligent AI-powered workflows, chatbots, WhatsApp automation, and business process automation that reduce manual work, improve efficiency, and accelerate growth.",
   },
   {
     num: "05",
-    title: "CMS & Webflow",
-    body: "Enterprise-grade content management your team can actually use. We build so your marketing team stays independent — no developer required.",
+    title: "Digital Marketing",
+    body: "Data-driven marketing strategies that increase brand visibility, generate qualified leads, and maximize return on your marketing investment.",
   },
   {
     num: "06",
-    title: "Growth Strategy",
-    body: "Design and development without a growth plan is decoration. We pair every build with analytics, SEO architecture, and conversion strategy.",
+    title: "Search Engine Optimization",
+    body: "Technical SEO, on-page optimization, and content strategies that improve search rankings, organic traffic, and long-term online growth.",
   },
 ];
 
