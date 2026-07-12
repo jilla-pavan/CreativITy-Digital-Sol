@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import SectionLabel from "./SectionLabel";
+import teammember3 from "../assets/team/maggie-profile-pic.jpeg";
 
 const team = [
   {
@@ -24,7 +25,7 @@ const team = [
     description:
       "Nurturing long-term partnerships, guiding project success, and helping clients transform ideas into sustainable growth.",
     image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1200&q=80",
+      teammember3,
   },
 ];
 

@@ -31,8 +31,8 @@ const services = [
   },
   {
     num: "06",
-    title: "Search Engine Optimization",
-    body: "Technical SEO, on-page optimization, and content strategies that improve search rankings, organic traffic, and long-term online growth.",
+    title: "SEO & Maintenance",
+    body: "Improve your search visibility with strategic SEO while ensuring your website remains secure, optimized, updated, and performing at its best through continuous maintenance and support.",
   },
 ];
 

@@ -134,7 +134,7 @@ const projects = [
 ];
 
 export default function Portfolio() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState(categories[0]);
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return projects;

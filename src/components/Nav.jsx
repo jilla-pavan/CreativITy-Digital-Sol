@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import logo from "../assets/cds-logo.png";
 
 const links = [
   { label: "Services", href: "#services" },
@@ -75,7 +76,11 @@ export default function Nav() {
           className="flex items-center gap-2 sm:gap-3 lg:gap-4 bg-transparent border-none cursor-pointer"
         >
           <div className="flex items-center gap-3 sm:gap-4 lg:gap-5">
-            <div className="w-5 sm:w-6 lg:w-8 h-px bg-[#C6A46C]" />
+            <img
+              src={logo}
+              alt="CreativITy Logo"
+              className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 object-contain rounded-2xl scale-90 sm:scale-100 transition-all duration-500"
+            />
 
             <div>
               <h1 className="font-serif text-[18px] sm:text-[21px] lg:text-[24px] font-extralight tracking-[0.08em] lg:tracking-[0.1em] text-white leading-none">
@@ -92,7 +97,7 @@ export default function Nav() {
         </button>
 
         {/* DESKTOP NAV */}
-        <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <ul className="hidden lg:flex items-center gap-4 xl:gap-6">
           {links.map((item) => (
             <li key={item.href}>
               <button

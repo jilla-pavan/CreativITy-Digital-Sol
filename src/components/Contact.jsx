@@ -73,8 +73,32 @@ ${form.message}
         borderColor: "rgba(255,255,255,0.07)",
       }}
     >
-      <SectionLabel>Get in touch</SectionLabel>
+      <div className="px-5 sm:px-8 md:px-12 lg:px-16">
+        <SectionLabel>Get in touch</SectionLabel>
 
+        <h2
+          className="
+                  font-serif
+                  font-light
+                  leading-[1.1]
+      
+                  text-[2rem]
+                  sm:text-[2.4rem]
+                  lg:text-[2.75rem]
+      
+                  max-w-full
+                  sm:max-w-lg
+                  md:max-w-xl
+      
+                  mb-12
+                  lg:mb-16
+                "
+        >
+          Let's build something that earns its place.
+          <br className="hidden sm:block" />
+          <span className="sm:hidden"> </span>
+        </h2>
+      </div>
       <div
         className="
           grid
@@ -95,24 +119,6 @@ ${form.message}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <h2
-            className="
-              font-serif
-              font-light
-              leading-[1.1]
-
-              text-[2rem]
-              sm:text-[2.5rem]
-              lg:text-[3rem]
-              xl:text-[3.5rem]
-
-              mb-5
-              sm:mb-6
-            "
-          >
-            Let's build something that earns its place.
-          </h2>
-
           <p
             className="
               text-[0.9rem]
@@ -127,6 +133,7 @@ ${form.message}
               sm:mb-10
 
               max-w-xl
+              p-6
             "
           >
             We take on a limited number of projects each quarter to give every
@@ -144,6 +151,7 @@ ${form.message}
 
               pt-6
               sm:pt-8
+              p-6
             "
             style={{
               borderColor: "rgba(255,255,255,0.07)",
